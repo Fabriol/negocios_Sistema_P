@@ -1,0 +1,55 @@
+services:
+  db_operaciones:
+    image: mysql:8.0
+    container_name: db_operaciones
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass_2024
+      MYSQL_DATABASE: operaciones_taller
+      MYSQL_USER: etl_user
+      MYSQL_PASSWORD: etl_pass_2024
+    ports:
+      # NOTA: se mapea al 3307 del host porque ya existe un MySQL nativo
+      # (mysqld, ej. XAMPP/WAMP) escuchando en el 3306 de esta maquina.
+      # Dentro de la red Docker el servicio sigue siendo el 3306 estandar.
+      - "3307:3306"
+    command: --default-authentication-plugin=mysql_native_password --cte-max-recursion-depth=10000
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_pass_2024"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - red_bi_taller
+
+  db_gestion:
+    image: postgres:15
+    container_name: db_gestion
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_pass_2024
+      POSTGRES_DB: gestion_activos
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres-init:/docker-entrypoint-initdb.d
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gestion_activos"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - red_bi_taller
+
+volumes:
+  mysql_data:
+  postgres_data:
+
+networks:
+  red_bi_taller:
+    driver: bridge
