@@ -46,9 +46,47 @@ services:
     networks:
       - red_bi_taller
 
+  staging:
+    image: postgres:16
+    container_name: staging_taller
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: datawarehouse
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      # 5451 (no 5450): ese puerto ya lo usa el contenedor "staging" del
+      # proyecto BI_Farmacias en esta misma maquina.
+      - "5451:5432"
+    volumes:
+      - ./datawarehouse-init:/docker-entrypoint-initdb.d:ro
+      - staging_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d datawarehouse"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - red_bi_taller
+
+  adminer:
+    image: adminer:latest
+    container_name: adminer_taller
+    restart: always
+    ports:
+      # 8091 (no 8090): ese puerto ya lo usa el "adminer" de BI_Farmacias.
+      - "8091:8080"
+    depends_on:
+      - db_operaciones
+      - db_gestion
+      - staging
+    networks:
+      - red_bi_taller
+
 volumes:
   mysql_data:
   postgres_data:
+  staging_data:
 
 networks:
   red_bi_taller:

@@ -107,6 +107,29 @@ si alguna extraccion falla (por ejemplo, si Pentaho no puede conectarse a
 - **Excel**: archivo `excel-source/Metas_Eficiencia.xlsx`, hojas
   `Metas_Eficiencia`, `Catalogo_Sucursales` y `Metadatos`, generado con
   `python generador_excel.py`.
+- **Staging (destino)**: contenedor `staging_taller`, host `localhost`,
+  puerto `5451` (el 5432 lo ocupa `db_gestion` y el 5450 ya lo usa el
+  proyecto `BI_Farmacias` en esta misma maquina), base `datawarehouse`,
+  usuario `admin` / `admin123`. Estructura creada
+  automaticamente por `datawarehouse-init/01_staging.sql` (tablas `stg_*`
+  vacias — las llena el Job de Spoon). En el **Table Output** de cada
+  Transformacion, esta es la conexion de destino.
 
-Ambas conexiones fueron probadas end-to-end desde el host (no solo desde
-dentro del contenedor) con el usuario `admin` antes de entregar esta guia.
+Ambas conexiones de origen fueron probadas end-to-end desde el host (no
+solo desde dentro del contenedor) con el usuario `admin` antes de entregar
+esta guia.
+
+## 5. Fase 2 — Data Warehouse (posterior al Staging)
+
+El modelo estrella final (hechos + dimensiones) vive en el **mismo**
+contenedor `staging`, en el schema `dw` (separado de `public`, donde
+quedan las tablas `stg_*`). Se crea a mano una vez cargado el Staging:
+
+```
+psql -h localhost -p 5451 -U admin -d datawarehouse -f dw/CrearModelo.sql
+```
+
+o ejecutando el contenido de `dw/CrearModelo.sql` desde Adminer
+(`localhost:8091`, sistema PostgreSQL, servidor `staging_taller`). Los `.kjb`/`.ktr`
+que muevan datos de `stg_*` hacia `dw.fact_*`/`dw.dim_*` van en
+`pentaho/jobs/` y `pentaho/transforms/` (ver README de cada carpeta).
