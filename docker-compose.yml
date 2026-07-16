@@ -33,6 +33,9 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres_pass_2024
       POSTGRES_DB: gestion_activos
+      # md5 (no el scram-sha-256 por defecto de PG15+): el driver JDBC que
+      # trae Pentaho/Spoon no negocia bien SCRAM y rechaza el password.
+      POSTGRES_HOST_AUTH_METHOD: md5
     ports:
       - "5432:5432"
     volumes:
@@ -54,6 +57,9 @@ services:
       POSTGRES_DB: datawarehouse
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: admin123
+      # md5 (no el scram-sha-256 por defecto de PG16): el driver JDBC que
+      # trae Pentaho/Spoon no negocia bien SCRAM y rechaza el password.
+      POSTGRES_HOST_AUTH_METHOD: md5
     ports:
       # 5451 (no 5450): ese puerto ya lo usa el contenedor "staging" del
       # proyecto BI_Farmacias en esta misma maquina.
@@ -65,7 +71,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U admin -d datawarehouse"]
       interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 10       
     networks:
       - red_bi_taller
 
