@@ -96,14 +96,17 @@ si alguna extraccion falla (por ejemplo, si Pentaho no puede conectarse a
 
 ## 4. Conexiones JDBC de referencia (segun docker-compose.yml)
 
-- **MySQL**: host `localhost`, puerto `3307` (remapeado; el 3306 nativo del
-  host ya estaba ocupado), base `operaciones_taller`, usuario **`admin`** /
-  **`admin123`** (acceso total, creado en `init_operaciones.sql` para
-  simplificar la conexion desde Spoon). Tambien existen `root` /
-  `root_pass_2024` y `etl_user` / `etl_pass_2024`.
-- **PostgreSQL**: host `localhost`, puerto `5432`, base `gestion_activos`,
-  usuario **`admin`** / **`admin123`** (rol SUPERUSER creado en
-  `init_gestion.sql`). Tambien existe `postgres` / `postgres_pass_2024`.
+- **MySQL**: host `localhost`, puerto `3308` (remapeado; el 3306 nativo del
+  host ya estaba ocupado y el 3307 lo ocupa el contenedor "ventas" de otro
+  proyecto en esta misma maquina), base `operaciones_taller`, usuario
+  **`admin`** / **`admin123`** (acceso total, creado en
+  `init_operaciones.sql` para simplificar la conexion desde Spoon). Tambien
+  existen `root` / `root_pass_2024` y `etl_user` / `etl_pass_2024`.
+- **PostgreSQL**: host `localhost`, puerto `5434` (remapeado; el 5432 lo
+  ocupa el contenedor "gestion" de otro proyecto en esta misma maquina),
+  base `gestion_activos`, usuario **`admin`** / **`admin123`** (rol
+  SUPERUSER creado en `init_gestion.sql`). Tambien existe `postgres` /
+  `postgres_pass_2024`.
 - **Excel**: archivo `excel-source/Metas_Eficiencia.xlsx`, hojas
   `Metas_Eficiencia`, `Catalogo_Sucursales` y `Metadatos`, generado con
   `python generador_excel.py`.
