@@ -232,7 +232,21 @@ CREATE TABLE stg_metas_eficiencia (
 );
 
 -- ---------------------------------------------------------------------
--- Verificacion rapida de estructura (debe listar las 15 tablas + dim_sucursal)
+-- Auditoria generica de rechazos ETL (patron: Filter Rows -> rama FALSE)
+-- Cualquier transformacion puede escribir aqui las filas que no pasaron
+-- una validacion (ej. codigo_sucursal que no existe en dim_sucursal).
+-- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS stg_auditoria_rechazos;
+CREATE TABLE stg_auditoria_rechazos (
+    id_rechazo       SERIAL PRIMARY KEY,
+    origen_dato      VARCHAR(50) NOT NULL,
+    codigo_sucursal  VARCHAR(10),
+    motivo_rechazo   VARCHAR(150) NOT NULL,
+    fecha_rechazo    TIMESTAMP NOT NULL DEFAULT now()
+);
+
+-- ---------------------------------------------------------------------
+-- Verificacion rapida de estructura (debe listar las 16 tablas + dim_sucursal)
 -- ---------------------------------------------------------------------
 SELECT table_name FROM information_schema.tables
 WHERE table_schema = 'public' ORDER BY table_name;
