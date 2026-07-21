@@ -31,6 +31,9 @@ DROP TABLE IF EXISTS stg_mecanicos;
 -- 1. mecanicos_operarios -> stg_mecanicos
 -- Se descartan cedula/telefono (dato personal, sin valor gerencial).
 -- ciudad/provincia llegan ya normalizadas (Trim + Value Mapper en Spoon).
+-- area_taller viene de un Lookup (Stream Lookup) contra el catalogo de
+-- especialidades; fecha_carga/sistema_origen son trazabilidad ETL (Add
+-- constants en la Transformacion Extract_MySQL_Mecanicos.ktr).
 CREATE TABLE stg_mecanicos (
     id_mecanico     INT PRIMARY KEY,
     nombres         VARCHAR(60)  NOT NULL,
@@ -38,7 +41,10 @@ CREATE TABLE stg_mecanicos (
     ciudad          VARCHAR(40),
     provincia       VARCHAR(40),
     especialidad    VARCHAR(50),
-    fecha_ingreso   DATE
+    area_taller     VARCHAR(50),
+    fecha_ingreso   DATE,
+    fecha_carga     TIMESTAMP DEFAULT now(),
+    sistema_origen  VARCHAR(50)
 );
 
 -- 2. maquinaria_pesada -> stg_maquinaria
@@ -202,17 +208,25 @@ CREATE TABLE stg_incidentes (
 );
 
 -- 7. vida_util_equipos -> stg_vida_util (metrica corrupta ya depurada)
--- Se descarta evaluado_por (metadato de auditoria, no dimension de analisis).
--- porcentaje_vida_util llega numerico y limpio (Regex + Value Mapper en Spoon);
--- lo que no se pudo convertir viaja en estado_textual, y lo fuera de rango
--- (>100 o <0) se marca con dato_fuera_de_rango en vez de perderse.
+-- Se descarta evaluado_por (metadato de auditoria, no dimension de analisis);
+-- si aporta si esta bien homologado (Value Mapper), pero no se persiste.
+-- porcentaje_vida_util llega numerico y limpio (Regex Evaluation valida el
+-- formato en Extract_Postgres_VidaUtil.ktr); lo que no matchea el regex o cae
+-- fuera de rango logico (>100 o <0), o cuyo id_maquina no existe en el
+-- catalogo (Database Lookup contra MySQL maquinaria_pesada), se envia a
+-- stg_auditoria_rechazos en vez de cargarse aqui.
+-- nombre_maquina viene del Lookup; fecha_carga/sistema_origen son
+-- trazabilidad ETL (Add constants).
 CREATE TABLE stg_vida_util (
     id_registro           INT PRIMARY KEY,
     id_maquina            INT NOT NULL,
+    nombre_maquina        VARCHAR(100),
     fecha_evaluacion      DATE,
     porcentaje_vida_util  INT,
     estado_textual        VARCHAR(30),
-    dato_fuera_de_rango   BOOLEAN DEFAULT FALSE
+    dato_fuera_de_rango   BOOLEAN DEFAULT FALSE,
+    fecha_carga           TIMESTAMP DEFAULT now(),
+    sistema_origen        VARCHAR(50)
 );
 
 -- ---------------------------------------------------------------------

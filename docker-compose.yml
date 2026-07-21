@@ -9,10 +9,11 @@ services:
       MYSQL_USER: etl_user
       MYSQL_PASSWORD: etl_pass_2024
     ports:
-      # NOTA: se mapea al 3307 del host porque ya existe un MySQL nativo
-      # (mysqld, ej. XAMPP/WAMP) escuchando en el 3306 de esta maquina.
-      # Dentro de la red Docker el servicio sigue siendo el 3306 estandar.
-      - "3307:3306"
+      # NOTA: 3308 (no 3307) porque el 3306 nativo del host (XAMPP/WAMP) y el
+      # 3307 ya los ocupa el contenedor "ventas" de otro proyecto en esta
+      # misma maquina. Dentro de la red Docker el servicio sigue siendo el
+      # 3306 estandar.
+      - "3308:3306"
     command: --default-authentication-plugin=mysql_native_password --cte-max-recursion-depth=10000
     volumes:
       - ./mysql-init:/docker-entrypoint-initdb.d
@@ -37,7 +38,9 @@ services:
       # trae Pentaho/Spoon no negocia bien SCRAM y rechaza el password.
       POSTGRES_HOST_AUTH_METHOD: md5
     ports:
-      - "5432:5432"
+      # 5434 (no 5432) porque el contenedor "gestion" de otro proyecto en
+      # esta misma maquina ya ocupa el 5432 del host.
+      - "5434:5432"
     volumes:
       - ./postgres-init:/docker-entrypoint-initdb.d
       - postgres_data:/var/lib/postgresql/data
