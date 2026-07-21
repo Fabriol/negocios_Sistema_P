@@ -232,6 +232,35 @@ CREATE TABLE stg_metas_eficiencia (
 );
 
 -- ---------------------------------------------------------------------
+-- Origen Excel: Metas_Eficiencia_2024_2026.xlsx (hojas de catalogo)
+-- Antes sin usar; se descartan telefono/correo (contacto, sin valor
+-- analitico) y descripcion (texto libre redundante con turno/hora).
+-- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS stg_responsables;
+CREATE TABLE stg_responsables (
+    codigo_responsable  VARCHAR(10) PRIMARY KEY,
+    responsable         VARCHAR(80) NOT NULL,
+    cargo                VARCHAR(50)
+);
+
+DROP TABLE IF EXISTS stg_turnos;
+CREATE TABLE stg_turnos (
+    codigo_turno  VARCHAR(10) PRIMARY KEY,
+    turno         VARCHAR(20) NOT NULL,
+    hora_inicio   VARCHAR(5),
+    hora_fin      VARCHAR(5)
+);
+
+-- ---------------------------------------------------------------------
+-- Dimension derivada por ETL (patron: Select -> Sort rows -> Unique rows)
+-- Categorias distintas extraidas de herramientas_prestamos.categoria.
+-- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS stg_categoria_herramienta;
+CREATE TABLE stg_categoria_herramienta (
+    categoria  VARCHAR(50) PRIMARY KEY
+);
+
+-- ---------------------------------------------------------------------
 -- Auditoria generica de rechazos ETL (patron: Filter Rows -> rama FALSE)
 -- Cualquier transformacion puede escribir aqui las filas que no pasaron
 -- una validacion (ej. codigo_sucursal que no existe en dim_sucursal).
