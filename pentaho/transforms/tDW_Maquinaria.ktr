@@ -433,7 +433,7 @@
   </info>
   <notepads /><order><hop>
       <from>TI Maquinaria</from>
-      <to>TO Dim Maquinaria</to>
+      <to>IU Dim Maquinaria</to>
       <enabled>Y</enabled>
     </hop>
     </order><step>
@@ -471,8 +471,8 @@
     </GUI>
   </step>
   <step>
-    <name>TO Dim Maquinaria</name>
-    <type>TableOutput</type>
+    <name>IU Dim Maquinaria</name>
+    <type>InsertUpdate</type>
     <description />
     <distribute>Y</distribute>
     <custom_distribution />
@@ -482,44 +482,22 @@
       <schema_name />
     </partitioning>
     <connection>conn_staging_pg</connection>
-    <schema>dw</schema>
-    <table>dim_maquinaria</table>
     <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field />
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field />
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field />
-    <fields>
-      <field>
-        <column_name>id_maquina</column_name>
-        <stream_name>id_maquina</stream_name>
-      </field>
-      <field>
-        <column_name>nombre_maquina</column_name>
-        <stream_name>nombre_maquina</stream_name>
-      </field>
-      <field>
-        <column_name>marca</column_name>
-        <stream_name>marca</stream_name>
-      </field>
-      <field>
-        <column_name>codigo_sucursal</column_name>
-        <stream_name>codigo_sucursal</stream_name>
-      </field>
-      <field>
-        <column_name>estado_actual</column_name>
-        <stream_name>estado_actual</stream_name>
-      </field>
-    </fields>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_maquinaria</table>
+      <key>
+        <name>id_maquina</name>
+        <field>id_maquina</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value><name>nombre_maquina</name><rename>nombre_maquina</rename><update>Y</update></value>
+      <value><name>marca</name><rename>marca</rename><update>Y</update></value>
+      <value><name>codigo_sucursal</name><rename>codigo_sucursal</rename><update>Y</update></value>
+      <value><name>estado_actual</name><rename>estado_actual</rename><update>Y</update></value>
+    </lookup>
     <attributes />
     <cluster_schema />
     <remotesteps>

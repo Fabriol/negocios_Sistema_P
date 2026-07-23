@@ -161,7 +161,7 @@
     <accept_field />
     <accept_stepname />
     <file>
-      <name>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/excel-source/Metas_Eficiencia_2024_2026.xlsx</name>
+      <name>${Internal.Entry.Current.Directory}/../excel-source/Metas_Eficiencia_2024_2026.xlsx</name>
       <filemask />
       <exclude_filemask />
       <file_required>N</file_required>

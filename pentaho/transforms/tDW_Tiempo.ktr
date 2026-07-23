@@ -125,7 +125,7 @@
   <notepads>
   </notepads>
   <order>
-    <hop><from>TI Generar Tiempo</from><to>TO Dim Tiempo</to><enabled>Y</enabled></hop>
+    <hop><from>TI Generar Tiempo</from><to>IU Dim Tiempo</to><enabled>Y</enabled></hop>
   </order>
   <step>
     <name>TI Generar Tiempo</name>
@@ -166,45 +166,38 @@ FROM fechas;</sql>
     <GUI><xloc>96</xloc><yloc>96</yloc><draw>Y</draw></GUI>
   </step>
   <step>
-    <name>TO Dim Tiempo</name>
-    <type>TableOutput</type>
+    <name>IU Dim Tiempo</name>
+    <type>InsertUpdate</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning><method>none</method><schema_name/></partitioning>
     <connection>conn_staging_pg</connection>
-    <schema>dw</schema>
-    <table>dim_tiempo</table>
     <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-      <field><column_name>id_tiempo</column_name><stream_name>id_tiempo</stream_name></field>
-      <field><column_name>fecha</column_name><stream_name>fecha</stream_name></field>
-      <field><column_name>dia</column_name><stream_name>dia</stream_name></field>
-      <field><column_name>nombre_dia</column_name><stream_name>nombre_dia</stream_name></field>
-      <field><column_name>dia_semana_num</column_name><stream_name>dia_semana_num</stream_name></field>
-      <field><column_name>semana_anio</column_name><stream_name>semana_anio</stream_name></field>
-      <field><column_name>mes</column_name><stream_name>mes</stream_name></field>
-      <field><column_name>nombre_mes</column_name><stream_name>nombre_mes</stream_name></field>
-      <field><column_name>anio_mes</column_name><stream_name>anio_mes</stream_name></field>
-      <field><column_name>trimestre</column_name><stream_name>trimestre</stream_name></field>
-      <field><column_name>semestre</column_name><stream_name>semestre</stream_name></field>
-      <field><column_name>anio</column_name><stream_name>anio</stream_name></field>
-      <field><column_name>es_fin_semana</column_name><stream_name>es_fin_semana</stream_name></field>
-    </fields>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_tiempo</table>
+      <key>
+        <name>id_tiempo</name>
+        <field>id_tiempo</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value><name>fecha</name><rename>fecha</rename><update>Y</update></value>
+      <value><name>dia</name><rename>dia</rename><update>Y</update></value>
+      <value><name>nombre_dia</name><rename>nombre_dia</rename><update>Y</update></value>
+      <value><name>dia_semana_num</name><rename>dia_semana_num</rename><update>Y</update></value>
+      <value><name>semana_anio</name><rename>semana_anio</rename><update>Y</update></value>
+      <value><name>mes</name><rename>mes</rename><update>Y</update></value>
+      <value><name>nombre_mes</name><rename>nombre_mes</rename><update>Y</update></value>
+      <value><name>anio_mes</name><rename>anio_mes</rename><update>Y</update></value>
+      <value><name>trimestre</name><rename>trimestre</rename><update>Y</update></value>
+      <value><name>semestre</name><rename>semestre</rename><update>Y</update></value>
+      <value><name>anio</name><rename>anio</rename><update>Y</update></value>
+      <value><name>es_fin_semana</name><rename>es_fin_semana</rename><update>Y</update></value>
+    </lookup>
     <attributes/>
     <cluster_schema/>
     <remotesteps><input></input><output></output></remotesteps>

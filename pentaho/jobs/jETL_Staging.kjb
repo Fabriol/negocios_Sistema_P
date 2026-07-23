@@ -114,7 +114,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tMySQL_Mecanicos.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tMySQL_Mecanicos.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -153,7 +153,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tMySQL_Maquinaria.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tMySQL_Maquinaria.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -192,7 +192,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tMySQL_UsoMaquinas.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tMySQL_UsoMaquinas.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -231,7 +231,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tMySQL_Herramientas.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tMySQL_Herramientas.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -270,7 +270,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tMySQL_Prestamos.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tMySQL_Prestamos.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -309,7 +309,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tMySQL_Mantenimiento.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tMySQL_Mantenimiento.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -348,7 +348,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tMySQL_Repuestos.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tMySQL_Repuestos.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -387,7 +387,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tPG_Sucursales.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tPG_Sucursales.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -426,7 +426,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tPG_Proveedores.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tPG_Proveedores.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -465,7 +465,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tPG_Certificaciones.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tPG_Certificaciones.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -504,7 +504,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tPG_Auditorias.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tPG_Auditorias.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -543,7 +543,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tPG_Calibracion.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tPG_Calibracion.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -582,7 +582,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tPG_Incidentes.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tPG_Incidentes.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -621,7 +621,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tPG_VidaUtil.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tPG_VidaUtil.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -660,7 +660,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tExcel_Metas.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tExcel_Metas.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -699,7 +699,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tExcel_Responsables.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tExcel_Responsables.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -738,7 +738,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>C:/Users/hp/OneDrive/Escritorio/Negocio_sistema_P/pentaho/transforms/tExcel_Turnos.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tExcel_Turnos.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
