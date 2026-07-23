@@ -237,6 +237,7 @@ CREATE TABLE stg_vida_util (
 CREATE TABLE stg_metas_eficiencia (
     codigo_sucursal                 VARCHAR(10) NOT NULL,
     mes_anio                        VARCHAR(7)  NOT NULL,
+    codigo_turno                    VARCHAR(10),
     meta_horas_operativas           INT,
     limite_horas_muertas            INT,
     meta_mantenimientos_preventivos INT,

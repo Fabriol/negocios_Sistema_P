@@ -728,91 +728,7 @@
         <group/>
       </field>
       <field>
-        <name>nombre_sucursal</name>
-        <type>String</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-      </field>
-      <field>
-        <name>zona_gerencial</name>
-        <type>String</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-      </field>
-      <field>
-        <name>ciudad</name>
-        <type>String</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-      </field>
-      <field>
-        <name>anio</name>
-        <type>Number</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-      </field>
-      <field>
-        <name>mes_numero</name>
-        <type>Number</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-      </field>
-      <field>
-        <name>mes_nombre</name>
-        <type>String</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-      </field>
-      <field>
         <name>mes_anio</name>
-        <type>String</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-      </field>
-      <field>
-        <name>trimestre</name>
         <type>String</type>
         <length>-1</length>
         <precision>-1</precision>
@@ -836,7 +752,7 @@
         <group/>
       </field>
       <field>
-        <name>turno_evaluado</name>
+        <name>codigo_responsable</name>
         <type>String</type>
         <length>-1</length>
         <precision>-1</precision>
@@ -873,7 +789,7 @@
       </field>
       <field>
         <name>meta_horas_netas</name>
-        <type>String</type>
+        <type>Number</type>
         <length>-1</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -885,7 +801,7 @@
       </field>
       <field>
         <name>eficiencia_objetivo_pct</name>
-        <type>String</type>
+        <type>Number</type>
         <length>-1</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -932,19 +848,7 @@
         <group/>
       </field>
       <field>
-        <name>codigo_responsable</name>
-        <type>String</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-      </field>
-      <field>
-        <name>responsable_gerencial</name>
+        <name>estado_meta</name>
         <type>String</type>
         <length>-1</length>
         <precision>-1</precision>
@@ -958,18 +862,6 @@
       <field>
         <name>fecha_actualizacion_meta</name>
         <type>Date</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-      </field>
-      <field>
-        <name>estado_meta</name>
-        <type>String</type>
         <length>-1</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1065,6 +957,23 @@
       <meta>
         <name>mes_anio</name>
         <rename>mes_anio</rename>
+        <type>String</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>codigo_turno</name>
+        <rename>codigo_turno</rename>
         <type>String</type>
         <length>-2</length>
         <precision>-2</precision>
@@ -1260,6 +1169,10 @@
       <field>
         <column_name>mes_anio</column_name>
         <stream_name>mes_anio</stream_name>
+      </field>
+      <field>
+        <column_name>codigo_turno</column_name>
+        <stream_name>codigo_turno</stream_name>
       </field>
       <field>
         <column_name>meta_horas_operativas</column_name>
