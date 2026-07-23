@@ -126,7 +126,10 @@
     <modified_user>-</modified_user>
     <modified_date>2026/07/17 00:00:00.000</modified_date>
   </info>
-  <notepads /><order><hop><from>TI Fact Mantenimiento</from><to>TO Fact Mantenimiento</to><enabled>Y</enabled></hop>
+  <notepads /><order>
+    <hop><from>TI Fact Mantenimiento</from><to>DL Dim TipoFalla</to><enabled>Y</enabled></hop>
+    <hop><from>DL Dim TipoFalla</from><to>DL Dim Maquinaria</to><enabled>Y</enabled></hop>
+    <hop><from>DL Dim Maquinaria</from><to>IU Fact Mantenimiento</to><enabled>Y</enabled></hop>
     </order><step>
     <name>TI Fact Mantenimiento</name>
     <type>TableInput</type>
@@ -137,13 +140,12 @@
     <partitioning><method>none</method><schema_name /></partitioning>
     <connection>conn_staging_pg</connection>
     <sql>SELECT
-    m.id_mantenimiento,
-    m.id_maquina,
-    t.id_tipo_falla,
-    TO_CHAR(m.fecha_mantenimiento, 'YYYYMMDD')::INT AS id_tiempo,
-    m.horas_inactividad
-FROM stg_mantenimiento m
-JOIN dw.dim_tipo_falla t ON t.tipo_falla = m.tipo_falla;</sql>
+    id_mantenimiento,
+    id_maquina,
+    tipo_falla,
+    TO_CHAR(fecha_mantenimiento, 'YYYYMMDD')::INT AS id_tiempo,
+    horas_inactividad
+FROM stg_mantenimiento;</sql>
     <limit>0</limit>
     <lookup />
     <execute_each_row>N</execute_each_row>
@@ -154,41 +156,106 @@ JOIN dw.dim_tipo_falla t ON t.tipo_falla = m.tipo_falla;</sql>
     <GUI><xloc>80</xloc><yloc>112</yloc><draw>Y</draw></GUI>
   </step>
   <step>
-    <name>TO Fact Mantenimiento</name>
-    <type>TableOutput</type>
+    <name>DL Dim TipoFalla</name>
+    <type>DBLookup</type>
+    <description>Traduce el texto tipo_falla a la clave subrogada id_tipo_falla de dw.dim_tipo_falla</description>
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name /></partitioning>
+    <connection>conn_staging_pg</connection>
+    <cache>N</cache>
+    <cache_load_all>N</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_tipo_falla</table>
+      <orderby />
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key>
+        <name>tipo_falla</name>
+        <field>tipo_falla</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>id_tipo_falla</name>
+        <rename>id_tipo_falla</rename>
+        <default/>
+        <type>Integer</type>
+      </value>
+    </lookup>
+    <attributes />
+    <cluster_schema />
+    <remotesteps><input /><output /></remotesteps>
+    <GUI><xloc>240</xloc><yloc>112</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>DL Dim Maquinaria</name>
+    <type>DBLookup</type>
+    <description>Valida que id_maquina exista en dim_maquinaria (integridad referencial) antes de cargar la fact</description>
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name /></partitioning>
+    <connection>conn_staging_pg</connection>
+    <cache>N</cache>
+    <cache_load_all>N</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_maquinaria</table>
+      <orderby />
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key>
+        <name>id_maquina</name>
+        <field>id_maquina</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>estado_actual</name>
+        <rename>chk_estado_maquina</rename>
+        <default/>
+        <type>String</type>
+      </value>
+    </lookup>
+    <attributes />
+    <cluster_schema />
+    <remotesteps><input /><output /></remotesteps>
+    <GUI><xloc>400</xloc><yloc>112</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>IU Fact Mantenimiento</name>
+    <type>InsertUpdate</type>
     <description />
     <distribute>Y</distribute>
     <custom_distribution />
     <copies>1</copies>
     <partitioning><method>none</method><schema_name /></partitioning>
     <connection>conn_staging_pg</connection>
-    <schema>dw</schema>
-    <table>fact_mantenimiento</table>
     <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field />
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field />
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field />
-    <fields>
-      <field><column_name>id_mantenimiento</column_name><stream_name>id_mantenimiento</stream_name></field>
-      <field><column_name>id_maquina</column_name><stream_name>id_maquina</stream_name></field>
-      <field><column_name>id_tipo_falla</column_name><stream_name>id_tipo_falla</stream_name></field>
-      <field><column_name>id_tiempo</column_name><stream_name>id_tiempo</stream_name></field>
-      <field><column_name>horas_inactividad</column_name><stream_name>horas_inactividad</stream_name></field>
-    </fields>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dw</schema>
+      <table>fact_mantenimiento</table>
+      <key>
+        <name>id_mantenimiento</name>
+        <field>id_mantenimiento</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value><name>id_maquina</name><rename>id_maquina</rename><update>Y</update></value>
+      <value><name>id_tipo_falla</name><rename>id_tipo_falla</rename><update>Y</update></value>
+      <value><name>id_tiempo</name><rename>id_tiempo</rename><update>Y</update></value>
+      <value><name>horas_inactividad</name><rename>horas_inactividad</rename><update>Y</update></value>
+    </lookup>
     <attributes />
     <cluster_schema />
     <remotesteps><input /><output /></remotesteps>
-    <GUI><xloc>320</xloc><yloc>112</yloc><draw>Y</draw></GUI>
+    <GUI><xloc>560</xloc><yloc>112</yloc><draw>Y</draw></GUI>
   </step>
 
   <step_error_handling /><slave-step-copy-partition-distribution /><slave_transformation>N</slave_transformation><attributes /></transformation>

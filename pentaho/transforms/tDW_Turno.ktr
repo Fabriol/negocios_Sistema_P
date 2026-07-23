@@ -433,7 +433,7 @@
   </info>
   <notepads /><order><hop>
       <from>TI Turno</from>
-      <to>TO Dim Turno</to>
+      <to>IU Dim Turno</to>
       <enabled>Y</enabled>
     </hop>
     </order><step>
@@ -471,8 +471,8 @@
     </GUI>
   </step>
   <step>
-    <name>TO Dim Turno</name>
-    <type>TableOutput</type>
+    <name>IU Dim Turno</name>
+    <type>InsertUpdate</type>
     <description />
     <distribute>Y</distribute>
     <custom_distribution />
@@ -482,40 +482,21 @@
       <schema_name />
     </partitioning>
     <connection>conn_staging_pg</connection>
-    <schema>dw</schema>
-    <table>dim_turno</table>
     <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field />
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field />
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field />
-    <fields>
-      <field>
-        <column_name>codigo_turno</column_name>
-        <stream_name>codigo_turno</stream_name>
-      </field>
-      <field>
-        <column_name>turno</column_name>
-        <stream_name>turno</stream_name>
-      </field>
-      <field>
-        <column_name>hora_inicio</column_name>
-        <stream_name>hora_inicio</stream_name>
-      </field>
-      <field>
-        <column_name>hora_fin</column_name>
-        <stream_name>hora_fin</stream_name>
-      </field>
-    </fields>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_turno</table>
+      <key>
+        <name>codigo_turno</name>
+        <field>codigo_turno</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value><name>turno</name><rename>turno</rename><update>Y</update></value>
+      <value><name>hora_inicio</name><rename>hora_inicio</rename><update>Y</update></value>
+      <value><name>hora_fin</name><rename>hora_fin</rename><update>Y</update></value>
+    </lookup>
     <attributes />
     <cluster_schema />
     <remotesteps>

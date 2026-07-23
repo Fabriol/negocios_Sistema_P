@@ -126,7 +126,10 @@
     <modified_user>-</modified_user>
     <modified_date>2026/07/17 00:00:00.000</modified_date>
   </info>
-  <notepads /><order><hop><from>TI Fact Prestamos</from><to>TO Fact Prestamos</to><enabled>Y</enabled></hop>
+  <notepads /><order>
+    <hop><from>TI Fact Prestamos</from><to>DL Dim Herramienta</to><enabled>Y</enabled></hop>
+    <hop><from>DL Dim Herramienta</from><to>DL Dim Mecanico</to><enabled>Y</enabled></hop>
+    <hop><from>DL Dim Mecanico</from><to>IU Fact Prestamos</to><enabled>Y</enabled></hop>
     </order><step>
     <name>TI Fact Prestamos</name>
     <type>TableInput</type>
@@ -156,42 +159,107 @@ FROM stg_prestamos;</sql>
     <GUI><xloc>80</xloc><yloc>192</yloc><draw>Y</draw></GUI>
   </step>
   <step>
-    <name>TO Fact Prestamos</name>
-    <type>TableOutput</type>
+    <name>DL Dim Herramienta</name>
+    <type>DBLookup</type>
+    <description>Valida que id_herramienta exista en dim_herramienta (integridad referencial) antes de cargar la fact</description>
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name /></partitioning>
+    <connection>conn_staging_pg</connection>
+    <cache>N</cache>
+    <cache_load_all>N</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_herramienta</table>
+      <orderby />
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key>
+        <name>id_herramienta</name>
+        <field>id_herramienta</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>categoria</name>
+        <rename>chk_categoria_herramienta</rename>
+        <default/>
+        <type>String</type>
+      </value>
+    </lookup>
+    <attributes />
+    <cluster_schema />
+    <remotesteps><input /><output /></remotesteps>
+    <GUI><xloc>240</xloc><yloc>192</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>DL Dim Mecanico</name>
+    <type>DBLookup</type>
+    <description>Valida que id_mecanico exista en dim_mecanico (integridad referencial) antes de cargar la fact</description>
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name /></partitioning>
+    <connection>conn_staging_pg</connection>
+    <cache>N</cache>
+    <cache_load_all>N</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_mecanico</table>
+      <orderby />
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key>
+        <name>id_mecanico</name>
+        <field>id_mecanico</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>especialidad</name>
+        <rename>chk_especialidad_mecanico</rename>
+        <default/>
+        <type>String</type>
+      </value>
+    </lookup>
+    <attributes />
+    <cluster_schema />
+    <remotesteps><input /><output /></remotesteps>
+    <GUI><xloc>400</xloc><yloc>192</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>IU Fact Prestamos</name>
+    <type>InsertUpdate</type>
     <description />
     <distribute>Y</distribute>
     <custom_distribution />
     <copies>1</copies>
     <partitioning><method>none</method><schema_name /></partitioning>
     <connection>conn_staging_pg</connection>
-    <schema>dw</schema>
-    <table>fact_prestamos_herramientas</table>
     <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field />
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field />
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field />
-    <fields>
-      <field><column_name>id_prestamo</column_name><stream_name>id_prestamo</stream_name></field>
-      <field><column_name>id_herramienta</column_name><stream_name>id_herramienta</stream_name></field>
-      <field><column_name>id_mecanico</column_name><stream_name>id_mecanico</stream_name></field>
-      <field><column_name>id_tiempo</column_name><stream_name>id_tiempo</stream_name></field>
-      <field><column_name>dias_prestamo</column_name><stream_name>dias_prestamo</stream_name></field>
-      <field><column_name>devuelto</column_name><stream_name>devuelto</stream_name></field>
-    </fields>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dw</schema>
+      <table>fact_prestamos_herramientas</table>
+      <key>
+        <name>id_prestamo</name>
+        <field>id_prestamo</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value><name>id_herramienta</name><rename>id_herramienta</rename><update>Y</update></value>
+      <value><name>id_mecanico</name><rename>id_mecanico</rename><update>Y</update></value>
+      <value><name>id_tiempo</name><rename>id_tiempo</rename><update>Y</update></value>
+      <value><name>dias_prestamo</name><rename>dias_prestamo</rename><update>Y</update></value>
+      <value><name>devuelto</name><rename>devuelto</rename><update>Y</update></value>
+    </lookup>
     <attributes />
     <cluster_schema />
     <remotesteps><input /><output /></remotesteps>
-    <GUI><xloc>320</xloc><yloc>192</yloc><draw>Y</draw></GUI>
+    <GUI><xloc>560</xloc><yloc>192</yloc><draw>Y</draw></GUI>
   </step>
 
   <step_error_handling /><slave-step-copy-partition-distribution /><slave_transformation>N</slave_transformation><attributes /></transformation>

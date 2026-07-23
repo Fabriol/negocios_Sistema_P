@@ -126,7 +126,10 @@
     <modified_user>-</modified_user>
     <modified_date>2026/07/17 00:00:00.000</modified_date>
   </info>
-  <notepads /><order><hop><from>TI Fact Eficiencia</from><to>TO Fact Eficiencia</to><enabled>Y</enabled></hop>
+  <notepads /><order>
+    <hop><from>TI Fact Eficiencia</from><to>DL Dim Sucursal</to><enabled>Y</enabled></hop>
+    <hop><from>DL Dim Sucursal</from><to>DL Dim Turno</to><enabled>Y</enabled></hop>
+    <hop><from>DL Dim Turno</from><to>IU Fact Eficiencia</to><enabled>Y</enabled></hop>
   </order><step>
     <name>TI Fact Eficiencia</name>
     <type>TableInput</type>
@@ -158,44 +161,114 @@ WHERE e.codigo_turno IS NOT NULL;</sql>
     <GUI><xloc>80</xloc><yloc>272</yloc><draw>Y</draw></GUI>
   </step>
   <step>
-    <name>TO Fact Eficiencia</name>
-    <type>TableOutput</type>
+    <name>DL Dim Sucursal</name>
+    <type>DBLookup</type>
+    <description>Valida que codigo_sucursal exista en dim_sucursal (integridad referencial) antes de cargar la fact</description>
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name /></partitioning>
+    <connection>conn_staging_pg</connection>
+    <cache>N</cache>
+    <cache_load_all>N</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_sucursal</table>
+      <orderby />
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key>
+        <name>codigo_sucursal</name>
+        <field>codigo_sucursal</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>nombre_oficial</name>
+        <rename>chk_nombre_sucursal</rename>
+        <default/>
+        <type>String</type>
+      </value>
+    </lookup>
+    <attributes />
+    <cluster_schema />
+    <remotesteps><input /><output /></remotesteps>
+    <GUI><xloc>240</xloc><yloc>272</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>DL Dim Turno</name>
+    <type>DBLookup</type>
+    <description>Valida que codigo_turno exista en dim_turno (integridad referencial) antes de cargar la fact</description>
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name /></partitioning>
+    <connection>conn_staging_pg</connection>
+    <cache>N</cache>
+    <cache_load_all>N</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_turno</table>
+      <orderby />
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key>
+        <name>codigo_turno</name>
+        <field>codigo_turno</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>turno</name>
+        <rename>chk_turno</rename>
+        <default/>
+        <type>String</type>
+      </value>
+    </lookup>
+    <attributes />
+    <cluster_schema />
+    <remotesteps><input /><output /></remotesteps>
+    <GUI><xloc>400</xloc><yloc>272</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>IU Fact Eficiencia</name>
+    <type>InsertUpdate</type>
     <description />
     <distribute>Y</distribute>
     <custom_distribution />
     <copies>1</copies>
     <partitioning><method>none</method><schema_name /></partitioning>
     <connection>conn_staging_pg</connection>
-    <schema>dw</schema>
-    <table>fact_eficiencia_mensual</table>
     <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field />
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field />
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field />
-    <fields>
-      <field><column_name>codigo_sucursal</column_name><stream_name>codigo_sucursal</stream_name></field>
-      <field><column_name>id_tiempo</column_name><stream_name>id_tiempo</stream_name></field>
-      <field><column_name>codigo_turno</column_name><stream_name>codigo_turno</stream_name></field>
-      <field><column_name>meta_horas_operativas</column_name><stream_name>meta_horas_operativas</stream_name></field>
-      <field><column_name>limite_horas_muertas</column_name><stream_name>limite_horas_muertas</stream_name></field>
-      <field><column_name>meta_mantenimientos_preventivos</column_name><stream_name>meta_mantenimientos_preventivos</stream_name></field>
-      <field><column_name>meta_calibraciones_programadas</column_name><stream_name>meta_calibraciones_programadas</stream_name></field>
-      <field><column_name>meta_certificaciones_vigentes</column_name><stream_name>meta_certificaciones_vigentes</stream_name></field>
-    </fields>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dw</schema>
+      <table>fact_eficiencia_mensual</table>
+      <key>
+        <name>codigo_sucursal</name>
+        <field>codigo_sucursal</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>id_tiempo</name>
+        <field>id_tiempo</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value><name>codigo_turno</name><rename>codigo_turno</rename><update>Y</update></value>
+      <value><name>meta_horas_operativas</name><rename>meta_horas_operativas</rename><update>Y</update></value>
+      <value><name>limite_horas_muertas</name><rename>limite_horas_muertas</rename><update>Y</update></value>
+      <value><name>meta_mantenimientos_preventivos</name><rename>meta_mantenimientos_preventivos</rename><update>Y</update></value>
+      <value><name>meta_calibraciones_programadas</name><rename>meta_calibraciones_programadas</rename><update>Y</update></value>
+      <value><name>meta_certificaciones_vigentes</name><rename>meta_certificaciones_vigentes</rename><update>Y</update></value>
+    </lookup>
     <attributes />
     <cluster_schema />
     <remotesteps><input /><output /></remotesteps>
-    <GUI><xloc>320</xloc><yloc>272</yloc><draw>Y</draw></GUI>
+    <GUI><xloc>560</xloc><yloc>272</yloc><draw>Y</draw></GUI>
   </step>
 
   <step_error_handling /><slave-step-copy-partition-distribution /><slave_transformation>N</slave_transformation><attributes /></transformation>

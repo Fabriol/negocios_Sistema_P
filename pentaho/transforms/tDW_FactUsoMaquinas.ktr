@@ -471,7 +471,7 @@
       <table>dim_maquinaria</table>
       <orderby/>
       <fail_on_multiple>N</fail_on_multiple>
-      <eat_row_on_failure>N</eat_row_on_failure>
+      <eat_row_on_failure>Y</eat_row_on_failure>
       <key>
         <name>id_maquina</name>
         <field>id_maquina</field>
