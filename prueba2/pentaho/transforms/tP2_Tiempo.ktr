@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>tP2_Tiempo</name>
+    <description/>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <directory>/</directory>
+    <parameters>
+    </parameters>
+    <log>
+      <trans-log-table>
+        <connection/><schema/><table/><size_limit_lines/><interval/><timeout_days/>
+      </trans-log-table>
+      <perf-log-table>
+        <connection/><schema/><table/><interval/><timeout_days/>
+      </perf-log-table>
+      <channel-log-table>
+        <connection/><schema/><table/><timeout_days/>
+      </channel-log-table>
+      <step-log-table>
+        <connection/><schema/><table/><timeout_days/>
+      </step-log-table>
+      <metrics-log-table>
+        <connection/><schema/><table/><timeout_days/>
+      </metrics-log-table>
+    </log>
+    <maxdate>
+      <connection/><table/><field/><offset>0.0</offset><maxdiff>0.0</maxdiff>
+    </maxdate>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <dependencies>
+    </dependencies>
+    <partitionschemas>
+    </partitionschemas>
+    <slaveservers>
+    </slaveservers>
+    <clusterschemas>
+    </clusterschemas>
+    <created_user>-</created_user>
+    <created_date>2026/07/24 00:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/07/24 00:00:00.000</modified_date>
+  </info>
+  <notepads>
+  </notepads>
+  <order>
+    <hop><from>TI Generar Tiempo</from><to>IU Dim Tiempo</to><enabled>Y</enabled></hop>
+  </order>
+  <step>
+    <name>TI Generar Tiempo</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>conn_staging_pg</connection>
+    <sql>WITH RECURSIVE fechas AS (
+    SELECT DATE '2024-01-01' AS f
+    UNION ALL
+    SELECT f + 1 FROM fechas WHERE f &lt; DATE '2026-12-31'
+)
+SELECT
+    TO_CHAR(f, 'YYYYMMDD')::INT AS id_tiempo,
+    f AS fecha,
+    EXTRACT(DAY FROM f)::INT AS dia,
+    (ARRAY['Lunes','Martes','Miercoles','Jueves','Viernes','Sabado','Domingo'])[EXTRACT(ISODOW FROM f)::INT] AS nombre_dia,
+    EXTRACT(ISODOW FROM f)::INT AS dia_semana_num,
+    EXTRACT(WEEK FROM f)::INT AS semana_anio,
+    EXTRACT(MONTH FROM f)::INT AS mes,
+    (ARRAY['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'])[EXTRACT(MONTH FROM f)::INT] AS nombre_mes,
+    TO_CHAR(f, 'YYYY-MM') AS anio_mes,
+    EXTRACT(QUARTER FROM f)::INT AS trimestre,
+    CASE WHEN EXTRACT(MONTH FROM f) &lt;= 6 THEN 1 ELSE 2 END AS semestre,
+    EXTRACT(YEAR FROM f)::INT AS anio,
+    EXTRACT(ISODOW FROM f) IN (6, 7) AS es_fin_semana
+FROM fechas;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>96</xloc><yloc>96</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>IU Dim Tiempo</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>conn_staging_pg</connection>
+    <commit>1000</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>prueba2</schema>
+      <table>dim_tiempo</table>
+      <key>
+        <name>id_tiempo</name><field>id_tiempo</field><condition>=</condition><name2/>
+      </key>
+      <value><name>fecha</name><rename>fecha</rename><update>Y</update></value>
+      <value><name>dia</name><rename>dia</rename><update>Y</update></value>
+      <value><name>nombre_dia</name><rename>nombre_dia</rename><update>Y</update></value>
+      <value><name>dia_semana_num</name><rename>dia_semana_num</rename><update>Y</update></value>
+      <value><name>semana_anio</name><rename>semana_anio</rename><update>Y</update></value>
+      <value><name>mes</name><rename>mes</rename><update>Y</update></value>
+      <value><name>nombre_mes</name><rename>nombre_mes</rename><update>Y</update></value>
+      <value><name>anio_mes</name><rename>anio_mes</rename><update>Y</update></value>
+      <value><name>trimestre</name><rename>trimestre</rename><update>Y</update></value>
+      <value><name>semestre</name><rename>semestre</rename><update>Y</update></value>
+      <value><name>anio</name><rename>anio</rename><update>Y</update></value>
+      <value><name>es_fin_semana</name><rename>es_fin_semana</rename><update>Y</update></value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>320</xloc><yloc>96</yloc><draw>Y</draw></GUI>
+  </step>
+  <step_error_handling>
+  </step_error_handling>
+  <slave-step-copy-partition-distribution>
+  </slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>
