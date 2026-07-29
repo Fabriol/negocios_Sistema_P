@@ -580,6 +580,7 @@
         <condition>=</condition>
         <name2/>
       </key>
+      <value><name>tipo_falla</name><rename>tipo_falla</rename><update>N</update></value>
     </lookup>
     <attributes />
     <cluster_schema />
