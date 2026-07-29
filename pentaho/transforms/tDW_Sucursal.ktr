@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<transformation><info>
+<transformation>
+  <info>
     <name>tDW_Sucursal</name>
-    <description />
-    <extended_description />
-    <trans_version />
+    <description/>
+    <extended_description/>
+    <trans_version/>
     <trans_type>Normal</trans_type>
     <directory>/</directory>
     <parameters>
     </parameters>
     <log>
       <trans-log-table>
-        <connection />
-        <schema />
-        <table />
-        <size_limit_lines />
-        <interval />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <size_limit_lines/>
+        <interval/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -40,37 +41,37 @@
           <id>LINES_READ</id>
           <enabled>Y</enabled>
           <name>LINES_READ</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_WRITTEN</id>
           <enabled>Y</enabled>
           <name>LINES_WRITTEN</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_UPDATED</id>
           <enabled>Y</enabled>
           <name>LINES_UPDATED</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_INPUT</id>
           <enabled>Y</enabled>
           <name>LINES_INPUT</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_OUTPUT</id>
           <enabled>Y</enabled>
           <name>LINES_OUTPUT</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_REJECTED</id>
           <enabled>Y</enabled>
           <name>LINES_REJECTED</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>ERRORS</id>
@@ -124,11 +125,11 @@
         </field>
       </trans-log-table>
       <perf-log-table>
-        <connection />
-        <schema />
-        <table />
-        <interval />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <interval/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -206,10 +207,10 @@
         </field>
       </perf-log-table>
       <channel-log-table>
-        <connection />
-        <schema />
-        <table />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -272,10 +273,10 @@
         </field>
       </channel-log-table>
       <step-log-table>
-        <connection />
-        <schema />
-        <table />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -348,10 +349,10 @@
         </field>
       </step-log-table>
       <metrics-log-table>
-        <connection />
-        <schema />
-        <table />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -400,9 +401,9 @@
       </metrics-log-table>
     </log>
     <maxdate>
-      <connection />
-      <table />
-      <field />
+      <connection/>
+      <table/>
+      <field/>
       <offset>0.0</offset>
       <maxdiff>0.0</maxdiff>
     </maxdate>
@@ -431,42 +432,128 @@
     <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
-  <notepads /><order><hop>
+  <notepads>
+  </notepads>
+  <order>
+    <hop>
       <from>TI Sucursal</from>
+      <to>Stream Lookup Coordenadas</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Coordenadas</from>
+      <to>Stream Lookup Coordenadas</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Stream Lookup Coordenadas</from>
       <to>IU Dim Sucursal</to>
       <enabled>Y</enabled>
     </hop>
-    </order><step>
-    <name>TI Sucursal</name>
-    <type>TableInput</type>
-    <description />
+  </order>
+  <step>
+    <name>Coordenadas</name>
+    <type>DataGrid</type>
+    <description>Enriquecimiento manual: coordenadas aproximadas por sucursal (no existen en ninguna fuente de origen)</description>
     <distribute>Y</distribute>
-    <custom_distribution />
+    <custom_distribution/>
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name />
+      <schema_name/>
     </partitioning>
-    <connection>conn_staging_pg</connection>
-    <sql>SELECT
-    ds.codigo_sucursal,
-    ds.nombre_oficial,
-    s.ciudad
-FROM dim_sucursal ds
-LEFT JOIN (
-    SELECT DISTINCT ON (codigo_sucursal) codigo_sucursal, ciudad
-    FROM stg_sucursales
-    ORDER BY codigo_sucursal, id_registro
-) s ON s.codigo_sucursal = ds.codigo_sucursal;</sql>
-    <limit>0</limit>
-    <lookup />
-    <execute_each_row>N</execute_each_row>
-    <variables_active>N</variables_active>
-    <lazy_conversion_active>N</lazy_conversion_active>
-    <cached_row_meta_active>N</cached_row_meta_active>
-    <row-meta />
-    <attributes />
-    <cluster_schema />
+    <fields>
+      <field>
+        <name>codigo_sucursal</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>10</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+        <field_null_if/>
+      </field>
+      <field>
+        <name>latitud</name>
+        <type>Number</type>
+        <format/>
+        <currency/>
+        <decimal>.</decimal>
+        <group/>
+        <length>-1</length>
+        <precision>6</precision>
+        <set_empty_string>N</set_empty_string>
+        <field_null_if/>
+      </field>
+      <field>
+        <name>longitud</name>
+        <type>Number</type>
+        <format/>
+        <currency/>
+        <decimal>.</decimal>
+        <group/>
+        <length>-1</length>
+        <precision>6</precision>
+        <set_empty_string>N</set_empty_string>
+        <field_null_if/>
+      </field>
+    </fields>
+    <data>
+      <line>
+        <item>SUC-001</item>
+        <item>-0.2700</item>
+        <item>-78.5300</item>
+      </line>
+      <line>
+        <item>SUC-002</item>
+        <item>-0.1000</item>
+        <item>-78.4500</item>
+      </line>
+      <line>
+        <item>SUC-003</item>
+        <item>-1.2417</item>
+        <item>-78.6197</item>
+      </line>
+      <line>
+        <item>SUC-004</item>
+        <item>-0.9333</item>
+        <item>-78.6167</item>
+      </line>
+      <line>
+        <item>SUC-005</item>
+        <item>-0.2150</item>
+        <item>-78.4000</item>
+      </line>
+      <line>
+        <item>SUC-006</item>
+        <item>-0.3352</item>
+        <item>-78.4593</item>
+      </line>
+      <line>
+        <item>SUC-007</item>
+        <item>-0.1500</item>
+        <item>-78.4900</item>
+      </line>
+      <line>
+        <item>SUC-008</item>
+        <item>-0.1804</item>
+        <item>-78.4864</item>
+      </line>
+      <line>
+        <item>SUC-009</item>
+        <item>-0.2833</item>
+        <item>-78.5500</item>
+      </line>
+      <line>
+        <item>SUC-010</item>
+        <item>-0.2039</item>
+        <item>-78.4313</item>
+      </line>
+    </data>
+    <attributes/>
+    <cluster_schema/>
     <remotesteps>
       <input>
       </input>
@@ -474,21 +561,21 @@ LEFT JOIN (
       </output>
     </remotesteps>
     <GUI>
-      <xloc>112</xloc>
-      <yloc>272</yloc>
+      <xloc>240</xloc>
+      <yloc>416</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
     <name>IU Dim Sucursal</name>
     <type>InsertUpdate</type>
-    <description />
+    <description/>
     <distribute>Y</distribute>
-    <custom_distribution />
+    <custom_distribution/>
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name />
+      <schema_name/>
     </partitioning>
     <connection>conn_staging_pg</connection>
     <commit>1000</commit>
@@ -502,11 +589,29 @@ LEFT JOIN (
         <condition>=</condition>
         <name2/>
       </key>
-      <value><name>nombre_oficial</name><rename>nombre_oficial</rename><update>Y</update></value>
-      <value><name>ciudad</name><rename>ciudad</rename><update>Y</update></value>
+      <value>
+        <name>nombre_oficial</name>
+        <rename>nombre_oficial</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>ciudad</name>
+        <rename>ciudad</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>latitud</name>
+        <rename>latitud</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>longitud</name>
+        <rename>longitud</rename>
+        <update>Y</update>
+      </value>
     </lookup>
-    <attributes />
-    <cluster_schema />
+    <attributes/>
+    <cluster_schema/>
     <remotesteps>
       <input>
       </input>
@@ -514,9 +619,106 @@ LEFT JOIN (
       </output>
     </remotesteps>
     <GUI>
-      <xloc>304</xloc>
+      <xloc>400</xloc>
       <yloc>272</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
-  <step_error_handling /><slave-step-copy-partition-distribution /><slave_transformation>N</slave_transformation><attributes /></transformation>
+  <step>
+    <name>Stream Lookup Coordenadas</name>
+    <type>StreamLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <from>Coordenadas</from>
+    <input_sorted>N</input_sorted>
+    <preserve_memory>N</preserve_memory>
+    <sorted_list>N</sorted_list>
+    <integer_pair>N</integer_pair>
+    <lookup>
+      <key>
+        <name>codigo_sucursal</name>
+        <field>codigo_sucursal</field>
+      </key>
+      <value>
+        <name>latitud</name>
+        <rename>latitud</rename>
+        <default/>
+        <type>Number</type>
+      </value>
+      <value>
+        <name>longitud</name>
+        <rename>longitud</rename>
+        <default/>
+        <type>Number</type>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>240</xloc>
+      <yloc>272</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>TI Sucursal</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>conn_staging_pg</connection>
+    <sql>SELECT
+    ds.codigo_sucursal,
+    ds.nombre_oficial,
+    s.ciudad
+FROM dim_sucursal ds
+LEFT JOIN (
+    SELECT DISTINCT ON (codigo_sucursal) codigo_sucursal, ciudad
+    FROM stg_sucursales
+    ORDER BY codigo_sucursal, id_registro
+) s ON s.codigo_sucursal = ds.codigo_sucursal;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cached_row_meta_active>N</cached_row_meta_active>
+    <row-meta/>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>112</xloc>
+      <yloc>272</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step_error_handling>
+  </step_error_handling>
+  <slave-step-copy-partition-distribution>
+  </slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>

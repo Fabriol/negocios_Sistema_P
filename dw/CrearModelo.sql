@@ -105,7 +105,9 @@ CREATE TABLE dw.dim_herramienta (
 CREATE TABLE dw.dim_sucursal (
     codigo_sucursal  VARCHAR(10) PRIMARY KEY,
     nombre_oficial   VARCHAR(60) NOT NULL,
-    ciudad           VARCHAR(40)
+    ciudad           VARCHAR(40),
+    latitud          NUMERIC(9,6),
+    longitud         NUMERIC(9,6)
 );
 
 -- NUEVA: antes "tipo_falla" vivia como texto plano dentro de fact_mantenimiento
