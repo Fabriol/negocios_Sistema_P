@@ -150,7 +150,8 @@
   </notepads>
   <order>
     <hop><from>Excel Items</from><to>SV Items</to><enabled>Y</enabled></hop>
-    <hop><from>SV Items</from><to>TO Stg Items</to><enabled>Y</enabled></hop>
+    <hop><from>SV Items</from><to>Filter Nota</to><enabled>Y</enabled></hop>
+    <hop><from>Filter Nota</from><to>TO Stg Items</to><enabled>Y</enabled></hop>
   </order>
   <step>
     <name>Excel Items</name>
@@ -171,9 +172,13 @@
     <sheetrownumfield>N</sheetrownumfield>
     <rownumfield/>
     <rownum>N</rownum>
-    <sheetname>Catalogo_Precios_Items</sheetname>
-    <startrow>0</startrow>
-    <startcol>0</startcol>
+    <sheets>
+      <sheet>
+        <name>Catalogo_Precios_Items</name>
+        <startrow>0</startrow>
+        <startcol>0</startcol>
+      </sheet>
+    </sheets>
     <template>N</template>
     <templatefile/>
     <templatesheet/>
@@ -280,6 +285,7 @@
       <error_ignored>N</error_ignored>
       <error_line_skipped>N</error_line_skipped>
     </errorhandling>
+    <spreadsheet_type>POI</spreadsheet_type>
     <limit>0</limit>
     <cluster_schema/>
     <remotesteps>
@@ -323,6 +329,41 @@
     </remotesteps>
     <GUI>
       <xloc>280</xloc>
+      <yloc>96</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Filter Nota</name>
+    <type>FilterRows</type>
+    <description>Descarta la fila de nota/comentario al final de la hoja de Excel (no es un registro real)</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to/>
+    <send_false_to>TO Stg Items</send_false_to>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>codigo_item</leftvalue>
+        <function>STARTS WITH</function>
+        <rightvalue/>
+        <value><name>constant</name><type>String</type><text>Nota</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value>
+      </condition>
+    </compare>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>340</xloc>
       <yloc>96</yloc>
       <draw>Y</draw>
     </GUI>
