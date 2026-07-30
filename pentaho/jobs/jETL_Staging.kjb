@@ -654,13 +654,13 @@
       <attributes_kjc/>
     </entry>
     <entry>
-      <name>tExcel_Metas</name>
+      <name>tExcel_Compras</name>
       <description/>
       <type>TRANS</type>
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transforms/tExcel_Metas.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tExcel_Compras.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -693,13 +693,13 @@
       <attributes_kjc/>
     </entry>
     <entry>
-      <name>tExcel_Responsables</name>
+      <name>tExcel_Proveedores</name>
       <description/>
       <type>TRANS</type>
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transforms/tExcel_Responsables.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tExcel_Proveedores.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -732,13 +732,13 @@
       <attributes_kjc/>
     </entry>
     <entry>
-      <name>tExcel_Turnos</name>
+      <name>tExcel_Items</name>
       <description/>
       <type>TRANS</type>
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transforms/tExcel_Turnos.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transforms/tExcel_Items.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -912,7 +912,7 @@
     </hop>
     <hop>
       <from>tPG_VidaUtil</from>
-      <to>tExcel_Metas</to>
+      <to>tExcel_Compras</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
@@ -920,8 +920,8 @@
       <unconditional>N</unconditional>
     </hop>
     <hop>
-      <from>tExcel_Metas</from>
-      <to>tExcel_Responsables</to>
+      <from>tExcel_Compras</from>
+      <to>tExcel_Proveedores</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
@@ -929,8 +929,8 @@
       <unconditional>N</unconditional>
     </hop>
     <hop>
-      <from>tExcel_Responsables</from>
-      <to>tExcel_Turnos</to>
+      <from>tExcel_Proveedores</from>
+      <to>tExcel_Items</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
@@ -938,7 +938,7 @@
       <unconditional>N</unconditional>
     </hop>
     <hop>
-      <from>tExcel_Turnos</from>
+      <from>tExcel_Items</from>
       <to>Success</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>

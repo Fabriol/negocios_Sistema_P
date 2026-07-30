@@ -3,10 +3,12 @@
 -- Staging Area: destino de las transformaciones de Pentaho (Spoon).
 -- Solo estructura (tablas vacias); las llena el Job/Transformaciones ETL.
 -- Fuentes: MySQL operaciones_taller, PostgreSQL gestion_activos,
---          Excel Metas_Eficiencia.xlsx
+--          Excel Compras_Repuestos_Taller_2024_2026.xlsx
 -- =====================================================================
 
-DROP TABLE IF EXISTS stg_metas_eficiencia;
+DROP TABLE IF EXISTS stg_compras_repuestos;
+DROP TABLE IF EXISTS stg_items;
+DROP TABLE IF EXISTS stg_proveedores_compras;
 DROP TABLE IF EXISTS stg_vida_util;
 DROP TABLE IF EXISTS stg_incidentes;
 DROP TABLE IF EXISTS stg_calibracion;
@@ -230,40 +232,60 @@ CREATE TABLE stg_vida_util (
 );
 
 -- ---------------------------------------------------------------------
--- Origen Excel: Metas_Eficiencia.xlsx (hoja Metas_Eficiencia)
+-- Origen Excel: Compras_Repuestos_Taller_2024_2026.xlsx
+-- Fuente 3/3 (Excel Gerencial) - Compras de repuestos/herramientas/
+-- maquinaria a proveedores externos. Reemplaza a la antigua fuente
+-- Metas_Eficiencia (descontinuada).
 -- ---------------------------------------------------------------------
 
--- codigo_sucursal hace JOIN con stg_sucursales / dim_sucursal.
-CREATE TABLE stg_metas_eficiencia (
-    codigo_sucursal                 VARCHAR(10) NOT NULL,
-    mes_anio                        VARCHAR(7)  NOT NULL,
-    codigo_turno                    VARCHAR(10),
-    meta_horas_operativas           INT,
-    limite_horas_muertas            INT,
-    meta_mantenimientos_preventivos INT,
-    meta_calibraciones_programadas  INT,
-    meta_certificaciones_vigentes   INT,
-    PRIMARY KEY (codigo_sucursal, mes_anio)
+-- 1. Cond_Comerciales_Proveedores -> stg_proveedores_compras
+-- Se descartan contacto_compras/telefono_contacto/correo_compras (dato
+-- de contacto, no metrica de gestion). No confundir con stg_proveedores
+-- (origen PostgreSQL gestion_activos, otro catalogo de proveedores).
+DROP TABLE IF EXISTS stg_proveedores_compras;
+CREATE TABLE stg_proveedores_compras (
+    codigo_proveedor        VARCHAR(10) PRIMARY KEY,
+    proveedor                VARCHAR(80) NOT NULL,
+    condicion_pago            VARCHAR(30),
+    dias_entrega_promedio     INT,
+    descuento_volumen_pct     NUMERIC(5,2)
 );
 
--- ---------------------------------------------------------------------
--- Origen Excel: Metas_Eficiencia_2024_2026.xlsx (hojas de catalogo)
--- Antes sin usar; se descartan telefono/correo (contacto, sin valor
--- analitico) y descripcion (texto libre redundante con turno/hora).
--- ---------------------------------------------------------------------
-DROP TABLE IF EXISTS stg_responsables;
-CREATE TABLE stg_responsables (
-    codigo_responsable  VARCHAR(10) PRIMARY KEY,
-    responsable         VARCHAR(80) NOT NULL,
-    cargo                VARCHAR(50)
+-- 2. Catalogo_Precios_Items -> stg_items
+-- Se descartan precio_lista_referencial_usd (referencial, ya viaja el
+-- costo real en cada compra) y codigo_proveedor_preferente (no es
+-- atributo descriptivo del item).
+DROP TABLE IF EXISTS stg_items;
+CREATE TABLE stg_items (
+    codigo_item     VARCHAR(10) PRIMARY KEY,
+    item            VARCHAR(100) NOT NULL,
+    tipo_item       VARCHAR(30),
+    categoria       VARCHAR(50),
+    unidad_compra   VARCHAR(20)
 );
 
-DROP TABLE IF EXISTS stg_turnos;
-CREATE TABLE stg_turnos (
-    codigo_turno  VARCHAR(10) PRIMARY KEY,
-    turno         VARCHAR(20) NOT NULL,
-    hora_inicio   VARCHAR(5),
-    hora_fin      VARCHAR(5)
+-- 3. Compras_Repuestos_2024_2026 -> stg_compras_repuestos (tabla critica)
+-- Se descartan orden_compra/factura_proveedor (documentales, sin valor
+-- analitico), proveedor/tipo_item/item/categoria_item/unidad_compra
+-- (atributos descriptivos que ya viven en las dimensiones, se resuelven
+-- por JOIN), subtotal_bruto/valor_descuento (redundantes, se derivan de
+-- costo_unitario_lista/descuento_pct/cantidad_comprada si se necesitan),
+-- observacion (texto libre) y anio_aux/mes_aux (redundantes con
+-- fecha_compra). estado_recepcion
+-- ya llega normalizado (Trim + Value Mapper en Extract_Excel_Compras).
+CREATE TABLE stg_compras_repuestos (
+    id_compra               VARCHAR(10) PRIMARY KEY,
+    fecha_compra             DATE NOT NULL,
+    codigo_proveedor          VARCHAR(10) NOT NULL,
+    codigo_item                VARCHAR(10) NOT NULL,
+    codigo_sucursal            VARCHAR(10) NOT NULL,
+    fecha_estimada_entrega     DATE,
+    estado_recepcion           VARCHAR(20) NOT NULL,
+    cantidad_comprada          INT NOT NULL,
+    costo_unitario_lista       NUMERIC(10,2),
+    descuento_pct              NUMERIC(6,4),
+    costo_unitario_neto        NUMERIC(10,2),
+    valor_neto                 NUMERIC(12,2)
 );
 
 -- ---------------------------------------------------------------------

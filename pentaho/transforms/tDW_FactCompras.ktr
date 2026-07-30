@@ -1,31 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<transformation><info>
-    <name>tDW_FactEficiencia</name>
-    <description />
-    <extended_description />
-    <trans_version />
+<transformation>
+  <info>
+    <name>tDW_FactCompras</name>
+    <description/>
+    <extended_description/>
+    <trans_version/>
     <trans_type>Normal</trans_type>
     <directory>/</directory>
     <parameters>
     </parameters>
     <log>
       <trans-log-table>
-        <connection />
-        <schema />
-        <table />
-        <size_limit_lines />
-        <interval />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <size_limit_lines/>
+        <interval/>
+        <timeout_days/>
         <field><id>ID_BATCH</id><enabled>Y</enabled><name>ID_BATCH</name></field>
         <field><id>CHANNEL_ID</id><enabled>Y</enabled><name>CHANNEL_ID</name></field>
         <field><id>TRANSNAME</id><enabled>Y</enabled><name>TRANSNAME</name></field>
         <field><id>STATUS</id><enabled>Y</enabled><name>STATUS</name></field>
-        <field><id>LINES_READ</id><enabled>Y</enabled><name>LINES_READ</name><subject /></field>
-        <field><id>LINES_WRITTEN</id><enabled>Y</enabled><name>LINES_WRITTEN</name><subject /></field>
-        <field><id>LINES_UPDATED</id><enabled>Y</enabled><name>LINES_UPDATED</name><subject /></field>
-        <field><id>LINES_INPUT</id><enabled>Y</enabled><name>LINES_INPUT</name><subject /></field>
-        <field><id>LINES_OUTPUT</id><enabled>Y</enabled><name>LINES_OUTPUT</name><subject /></field>
-        <field><id>LINES_REJECTED</id><enabled>Y</enabled><name>LINES_REJECTED</name><subject /></field>
+        <field><id>LINES_READ</id><enabled>Y</enabled><name>LINES_READ</name><subject/></field>
+        <field><id>LINES_WRITTEN</id><enabled>Y</enabled><name>LINES_WRITTEN</name><subject/></field>
+        <field><id>LINES_UPDATED</id><enabled>Y</enabled><name>LINES_UPDATED</name><subject/></field>
+        <field><id>LINES_INPUT</id><enabled>Y</enabled><name>LINES_INPUT</name><subject/></field>
+        <field><id>LINES_OUTPUT</id><enabled>Y</enabled><name>LINES_OUTPUT</name><subject/></field>
+        <field><id>LINES_REJECTED</id><enabled>Y</enabled><name>LINES_REJECTED</name><subject/></field>
         <field><id>ERRORS</id><enabled>Y</enabled><name>ERRORS</name></field>
         <field><id>STARTDATE</id><enabled>Y</enabled><name>STARTDATE</name></field>
         <field><id>ENDDATE</id><enabled>Y</enabled><name>ENDDATE</name></field>
@@ -38,7 +39,11 @@
         <field><id>CLIENT</id><enabled>N</enabled><name>CLIENT</name></field>
       </trans-log-table>
       <perf-log-table>
-        <connection /><schema /><table /><interval /><timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <interval/>
+        <timeout_days/>
         <field><id>ID_BATCH</id><enabled>Y</enabled><name>ID_BATCH</name></field>
         <field><id>SEQ_NR</id><enabled>Y</enabled><name>SEQ_NR</name></field>
         <field><id>LOGDATE</id><enabled>Y</enabled><name>LOGDATE</name></field>
@@ -56,7 +61,10 @@
         <field><id>OUTPUT_BUFFER_ROWS</id><enabled>Y</enabled><name>OUTPUT_BUFFER_ROWS</name></field>
       </perf-log-table>
       <channel-log-table>
-        <connection /><schema /><table /><timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
         <field><id>ID_BATCH</id><enabled>Y</enabled><name>ID_BATCH</name></field>
         <field><id>CHANNEL_ID</id><enabled>Y</enabled><name>CHANNEL_ID</name></field>
         <field><id>LOG_DATE</id><enabled>Y</enabled><name>LOG_DATE</name></field>
@@ -71,7 +79,10 @@
         <field><id>ROOT_CHANNEL_ID</id><enabled>Y</enabled><name>ROOT_CHANNEL_ID</name></field>
       </channel-log-table>
       <step-log-table>
-        <connection /><schema /><table /><timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
         <field><id>ID_BATCH</id><enabled>Y</enabled><name>ID_BATCH</name></field>
         <field><id>CHANNEL_ID</id><enabled>Y</enabled><name>CHANNEL_ID</name></field>
         <field><id>LOG_DATE</id><enabled>Y</enabled><name>LOG_DATE</name></field>
@@ -88,7 +99,10 @@
         <field><id>LOG_FIELD</id><enabled>N</enabled><name>LOG_FIELD</name></field>
       </step-log-table>
       <metrics-log-table>
-        <connection /><schema /><table /><timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
         <field><id>ID_BATCH</id><enabled>Y</enabled><name>ID_BATCH</name></field>
         <field><id>CHANNEL_ID</id><enabled>Y</enabled><name>CHANNEL_ID</name></field>
         <field><id>LOG_DATE</id><enabled>Y</enabled><name>LOG_DATE</name></field>
@@ -101,7 +115,11 @@
       </metrics-log-table>
     </log>
     <maxdate>
-      <connection /><table /><field /><offset>0.0</offset><maxdiff>0.0</maxdiff>
+      <connection/>
+      <table/>
+      <field/>
+      <offset>0.0</offset>
+      <maxdiff>0.0</maxdiff>
     </maxdate>
     <size_rowset>10000</size_rowset>
     <sleep_time_empty>50</sleep_time_empty>
@@ -122,153 +140,133 @@
     <clusterschemas>
     </clusterschemas>
     <created_user>-</created_user>
-    <created_date>2026/07/17 00:00:00.000</created_date>
+    <created_date>2026/07/29 00:00:00.000</created_date>
     <modified_user>-</modified_user>
-    <modified_date>2026/07/17 00:00:00.000</modified_date>
+    <modified_date>2026/07/29 00:00:00.000</modified_date>
+    <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
+    <is_key_private>N</is_key_private>
   </info>
-  <notepads /><order>
-    <hop><from>TI Fact Eficiencia</from><to>DL Dim Sucursal</to><enabled>Y</enabled></hop>
-    <hop><from>DL Dim Sucursal</from><to>DL Dim Turno</to><enabled>Y</enabled></hop>
-    <hop><from>DL Dim Turno</from><to>IU Fact Eficiencia</to><enabled>Y</enabled></hop>
-  </order><step>
-    <name>TI Fact Eficiencia</name>
+  <notepads>
+  </notepads>
+  <order>
+    <hop><from>TI Fact Compras</from><to>IU Fact Compras</to><enabled>Y</enabled></hop>
+  </order>
+  <step>
+    <name>TI Fact Compras</name>
     <type>TableInput</type>
-    <description />
+    <description/>
     <distribute>Y</distribute>
-    <custom_distribution />
+    <custom_distribution/>
     <copies>1</copies>
-    <partitioning><method>none</method><schema_name /></partitioning>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
     <connection>conn_staging_pg</connection>
-    <sql>SELECT
-    e.codigo_sucursal,
-    dt.id_tiempo,
-    e.codigo_turno,
-    e.meta_horas_operativas,
-    e.limite_horas_muertas,
-    e.meta_mantenimientos_preventivos,
-    e.meta_calibraciones_programadas,
-    e.meta_certificaciones_vigentes
-FROM stg_metas_eficiencia e
-JOIN dw.dim_tiempo dt ON dt.anio_mes = e.mes_anio AND dt.dia = 1
-WHERE e.codigo_turno IS NOT NULL;</sql>
+    <sql>WITH compras_clean AS (
+    SELECT
+        id_compra, fecha_compra, codigo_proveedor, codigo_item, codigo_sucursal,
+        cantidad_comprada, costo_unitario_lista, descuento_pct, costo_unitario_neto, valor_neto,
+        CASE WHEN fecha_estimada_entrega >= fecha_compra
+             THEN fecha_estimada_entrega ELSE NULL END AS fecha_estimada_entrega,
+        CASE
+            WHEN UPPER(TRIM(estado_recepcion)) = 'RECIBIDO' THEN 'RECIBIDO'
+            WHEN UPPER(TRIM(estado_recepcion)) = 'PENDIENTE' THEN 'PENDIENTE'
+            WHEN UPPER(TRIM(estado_recepcion)) = 'EN TRANSITO' THEN 'EN_TRANSITO'
+            WHEN UPPER(TRIM(estado_recepcion)) = 'DEVUELTO' THEN 'DEVUELTO'
+            ELSE UPPER(TRIM(estado_recepcion))
+        END AS estado_recepcion_clean
+    FROM stg_compras_repuestos
+)
+SELECT
+    c.id_compra,
+    c.codigo_proveedor,
+    c.codigo_item,
+    c.codigo_sucursal,
+    TO_CHAR(c.fecha_compra, 'YYYYMMDD')::INT AS id_tiempo,
+    e.id_estado_recepcion,
+    c.fecha_estimada_entrega,
+    c.cantidad_comprada,
+    c.costo_unitario_lista,
+    c.descuento_pct,
+    c.costo_unitario_neto,
+    c.valor_neto
+FROM compras_clean c
+JOIN dw.dim_estado_recepcion e ON e.estado_recepcion = c.estado_recepcion_clean;</sql>
     <limit>0</limit>
-    <lookup />
+    <lookup/>
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
-    <cluster_schema />
-    <remotesteps><input /><output /></remotesteps>
-    <GUI><xloc>80</xloc><yloc>272</yloc><draw>Y</draw></GUI>
+    <cached_row_meta_active>N</cached_row_meta_active>
+    <row-meta/>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>112</xloc>
+      <yloc>128</yloc>
+      <draw>Y</draw>
+    </GUI>
   </step>
   <step>
-    <name>DL Dim Sucursal</name>
-    <type>DBLookup</type>
-    <description>Valida que codigo_sucursal exista en dim_sucursal (integridad referencial) antes de cargar la fact</description>
-    <distribute>Y</distribute>
-    <custom_distribution />
-    <copies>1</copies>
-    <partitioning><method>none</method><schema_name /></partitioning>
-    <connection>conn_staging_pg</connection>
-    <cache>N</cache>
-    <cache_load_all>N</cache_load_all>
-    <cache_size>0</cache_size>
-    <lookup>
-      <schema>dw</schema>
-      <table>dim_sucursal</table>
-      <orderby />
-      <fail_on_multiple>N</fail_on_multiple>
-      <eat_row_on_failure>Y</eat_row_on_failure>
-      <key>
-        <name>codigo_sucursal</name>
-        <field>codigo_sucursal</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <value>
-        <name>nombre_oficial</name>
-        <rename>chk_nombre_sucursal</rename>
-        <default/>
-        <type>String</type>
-      </value>
-    </lookup>
-    <attributes />
-    <cluster_schema />
-    <remotesteps><input /><output /></remotesteps>
-    <GUI><xloc>240</xloc><yloc>272</yloc><draw>Y</draw></GUI>
-  </step>
-  <step>
-    <name>DL Dim Turno</name>
-    <type>DBLookup</type>
-    <description>Valida que codigo_turno exista en dim_turno (integridad referencial) antes de cargar la fact</description>
-    <distribute>Y</distribute>
-    <custom_distribution />
-    <copies>1</copies>
-    <partitioning><method>none</method><schema_name /></partitioning>
-    <connection>conn_staging_pg</connection>
-    <cache>N</cache>
-    <cache_load_all>N</cache_load_all>
-    <cache_size>0</cache_size>
-    <lookup>
-      <schema>dw</schema>
-      <table>dim_turno</table>
-      <orderby />
-      <fail_on_multiple>N</fail_on_multiple>
-      <eat_row_on_failure>Y</eat_row_on_failure>
-      <key>
-        <name>codigo_turno</name>
-        <field>codigo_turno</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <value>
-        <name>turno</name>
-        <rename>chk_turno</rename>
-        <default/>
-        <type>String</type>
-      </value>
-    </lookup>
-    <attributes />
-    <cluster_schema />
-    <remotesteps><input /><output /></remotesteps>
-    <GUI><xloc>400</xloc><yloc>272</yloc><draw>Y</draw></GUI>
-  </step>
-  <step>
-    <name>IU Fact Eficiencia</name>
+    <name>IU Fact Compras</name>
     <type>InsertUpdate</type>
-    <description />
+    <description/>
     <distribute>Y</distribute>
-    <custom_distribution />
+    <custom_distribution/>
     <copies>1</copies>
-    <partitioning><method>none</method><schema_name /></partitioning>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
     <connection>conn_staging_pg</connection>
     <commit>1000</commit>
     <update_bypassed>N</update_bypassed>
     <lookup>
       <schema>dw</schema>
-      <table>fact_eficiencia_mensual</table>
+      <table>fact_compras_repuestos</table>
       <key>
-        <name>codigo_sucursal</name>
-        <field>codigo_sucursal</field>
+        <name>id_compra</name>
+        <field>id_compra</field>
         <condition>=</condition>
         <name2/>
       </key>
-      <key>
-        <name>id_tiempo</name>
-        <field>id_tiempo</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <value><name>codigo_turno</name><rename>codigo_turno</rename><update>Y</update></value>
-      <value><name>meta_horas_operativas</name><rename>meta_horas_operativas</rename><update>Y</update></value>
-      <value><name>limite_horas_muertas</name><rename>limite_horas_muertas</rename><update>Y</update></value>
-      <value><name>meta_mantenimientos_preventivos</name><rename>meta_mantenimientos_preventivos</rename><update>Y</update></value>
-      <value><name>meta_calibraciones_programadas</name><rename>meta_calibraciones_programadas</rename><update>Y</update></value>
-      <value><name>meta_certificaciones_vigentes</name><rename>meta_certificaciones_vigentes</rename><update>Y</update></value>
+      <value><name>codigo_proveedor</name><rename>codigo_proveedor</rename><update>Y</update></value>
+      <value><name>codigo_item</name><rename>codigo_item</rename><update>Y</update></value>
+      <value><name>codigo_sucursal</name><rename>codigo_sucursal</rename><update>Y</update></value>
+      <value><name>id_tiempo</name><rename>id_tiempo</rename><update>Y</update></value>
+      <value><name>id_estado_recepcion</name><rename>id_estado_recepcion</rename><update>Y</update></value>
+      <value><name>fecha_estimada_entrega</name><rename>fecha_estimada_entrega</rename><update>Y</update></value>
+      <value><name>cantidad_comprada</name><rename>cantidad_comprada</rename><update>Y</update></value>
+      <value><name>costo_unitario_lista</name><rename>costo_unitario_lista</rename><update>Y</update></value>
+      <value><name>descuento_pct</name><rename>descuento_pct</rename><update>Y</update></value>
+      <value><name>costo_unitario_neto</name><rename>costo_unitario_neto</rename><update>Y</update></value>
+      <value><name>valor_neto</name><rename>valor_neto</rename><update>Y</update></value>
     </lookup>
-    <attributes />
-    <cluster_schema />
-    <remotesteps><input /><output /></remotesteps>
-    <GUI><xloc>560</xloc><yloc>272</yloc><draw>Y</draw></GUI>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>360</xloc>
+      <yloc>128</yloc>
+      <draw>Y</draw>
+    </GUI>
   </step>
-
-  <step_error_handling /><slave-step-copy-partition-distribution /><slave_transformation>N</slave_transformation><attributes /></transformation>
+  <step_error_handling>
+  </step_error_handling>
+  <slave-step-copy-partition-distribution>
+  </slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>

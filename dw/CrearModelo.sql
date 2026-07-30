@@ -6,21 +6,25 @@
 -- Fase 2 del proyecto: Staging -> DW. Sigue la misma regla de negocio:
 -- solo activos/personal/mantenimiento, nada de ventas/facturas/dinero.
 --
--- 4 cubos OLAP, 3 dimensiones cada uno (dimensiones conformadas entre cubos):
+-- 4 cubos OLAP, 3-4 dimensiones cada uno (dimensiones conformadas entre cubos):
 --   1. fact_uso_maquinas          -> dim_tiempo, dim_maquinaria, dim_mecanico
 --   2. fact_mantenimiento         -> dim_tiempo, dim_maquinaria, dim_tipo_falla
 --   3. fact_prestamos_herramientas-> dim_tiempo, dim_herramienta, dim_mecanico
---   4. fact_eficiencia_mensual    -> dim_tiempo, dim_sucursal, dim_turno
+--   4. fact_compras_repuestos     -> dim_tiempo, dim_proveedor, dim_item,
+--                                    dim_sucursal, dim_estado_recepcion
+--      (reemplaza al antiguo cubo "Eficiencia Operativa"; fuente Excel
+--      actualizada a Compras_Repuestos_Taller_2024_2026.xlsx)
 -- =====================================================================
 
 CREATE SCHEMA IF NOT EXISTS dw;
 
-DROP TABLE IF EXISTS dw.fact_eficiencia_mensual;
+DROP TABLE IF EXISTS dw.fact_compras_repuestos;
 DROP TABLE IF EXISTS dw.fact_prestamos_herramientas;
 DROP TABLE IF EXISTS dw.fact_mantenimiento;
 DROP TABLE IF EXISTS dw.fact_uso_maquinas;
-DROP TABLE IF EXISTS dw.dim_responsable;
-DROP TABLE IF EXISTS dw.dim_turno;
+DROP TABLE IF EXISTS dw.dim_estado_recepcion;
+DROP TABLE IF EXISTS dw.dim_item;
+DROP TABLE IF EXISTS dw.dim_proveedor;
 DROP TABLE IF EXISTS dw.dim_tipo_falla;
 DROP TABLE IF EXISTS dw.dim_sucursal;
 DROP TABLE IF EXISTS dw.dim_herramienta;
@@ -118,21 +122,34 @@ CREATE TABLE dw.dim_tipo_falla (
     tipo_falla     VARCHAR(80) NOT NULL UNIQUE
 );
 
--- NUEVA: 100% de origen Excel (Catalogo_Turnos). No existe en MySQL/Postgres.
-CREATE TABLE dw.dim_turno (
-    codigo_turno  VARCHAR(10) PRIMARY KEY,
-    turno         VARCHAR(20) NOT NULL,
-    hora_inicio   VARCHAR(5),
-    hora_fin      VARCHAR(5)
+-- NUEVA: 100% de origen Excel (Cond_Comerciales_Proveedores). Catalogo de
+-- proveedores externos de repuestos/herramientas/maquinaria. No confundir
+-- con proveedores_equipos (PostgreSQL gestion_activos, otro catalogo).
+CREATE TABLE dw.dim_proveedor (
+    codigo_proveedor        VARCHAR(10) PRIMARY KEY,
+    proveedor                VARCHAR(80) NOT NULL,
+    condicion_pago            VARCHAR(30),
+    dias_entrega_promedio     INT,
+    descuento_volumen_pct     NUMERIC(5,2)
 );
 
--- NUEVA: 100% de origen Excel (Catalogo_Responsables). Disponible para otros
--- reportes; no se usa como una de las 3 dimensiones del Cubo Eficiencia
--- (ver justificacion en la guia de sustentacion).
-CREATE TABLE dw.dim_responsable (
-    codigo_responsable  VARCHAR(10) PRIMARY KEY,
-    responsable         VARCHAR(80) NOT NULL,
-    cargo               VARCHAR(50)
+-- NUEVA: 100% de origen Excel (Catalogo_Precios_Items). Catalogo de items
+-- comprables (repuestos, herramientas, maquinaria).
+CREATE TABLE dw.dim_item (
+    codigo_item     VARCHAR(10) PRIMARY KEY,
+    item            VARCHAR(100) NOT NULL,
+    tipo_item       VARCHAR(30),
+    categoria       VARCHAR(50),
+    unidad_compra   VARCHAR(20)
+);
+
+-- NUEVA: antes "estado_recepcion" vivia como texto plano en el Excel de
+-- compras (dimension degenerada, con errores de formato intencionales:
+-- mayusculas/minusculas/espacios). Se promueve a dimension real ya
+-- normalizada, mismo patron que dim_tipo_falla.
+CREATE TABLE dw.dim_estado_recepcion (
+    id_estado_recepcion  SERIAL PRIMARY KEY,
+    estado_recepcion     VARCHAR(20) NOT NULL UNIQUE
 );
 
 -- ---------------------------------------------------------------------
@@ -167,17 +184,21 @@ CREATE TABLE dw.fact_prestamos_herramientas (
     devuelto         BOOLEAN NOT NULL DEFAULT FALSE
 );
 
--- CUBO 4 - Eficiencia Operativa (Excel). Grano: sucursal x mes.
-CREATE TABLE dw.fact_eficiencia_mensual (
-    codigo_sucursal                  VARCHAR(10) NOT NULL REFERENCES dw.dim_sucursal(codigo_sucursal),
-    id_tiempo                        INT NOT NULL REFERENCES dw.dim_tiempo(id_tiempo),
-    codigo_turno                     VARCHAR(10) NOT NULL REFERENCES dw.dim_turno(codigo_turno),
-    meta_horas_operativas            INT,
-    limite_horas_muertas             INT,
-    meta_mantenimientos_preventivos  INT,
-    meta_calibraciones_programadas   INT,
-    meta_certificaciones_vigentes    INT,
-    PRIMARY KEY (codigo_sucursal, id_tiempo)
+-- CUBO 4 - Compras de Repuestos (Excel). Grano: una linea de compra (orden
+-- de compra a un proveedor, por un item, entregada en una sucursal).
+CREATE TABLE dw.fact_compras_repuestos (
+    id_compra               VARCHAR(10) PRIMARY KEY,
+    codigo_proveedor          VARCHAR(10) NOT NULL REFERENCES dw.dim_proveedor(codigo_proveedor),
+    codigo_item                VARCHAR(10) NOT NULL REFERENCES dw.dim_item(codigo_item),
+    codigo_sucursal            VARCHAR(10) NOT NULL REFERENCES dw.dim_sucursal(codigo_sucursal),
+    id_tiempo                  INT NOT NULL REFERENCES dw.dim_tiempo(id_tiempo),
+    id_estado_recepcion        INT NOT NULL REFERENCES dw.dim_estado_recepcion(id_estado_recepcion),
+    fecha_estimada_entrega     DATE,
+    cantidad_comprada          INT NOT NULL,
+    costo_unitario_lista       NUMERIC(10,2),
+    descuento_pct              NUMERIC(6,4),
+    costo_unitario_neto        NUMERIC(10,2),
+    valor_neto                 NUMERIC(12,2) NOT NULL
 );
 
 -- ---------------------------------------------------------------------
