@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>tPF_Staging_Certificaciones</name>
+    <description/>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <directory>/</directory>
+    <parameters>
+    </parameters>
+    <log>
+      <trans-log-table>
+        <connection/><schema/><table/><size_limit_lines/><interval/><timeout_days/>
+      </trans-log-table>
+      <perf-log-table>
+        <connection/><schema/><table/><interval/><timeout_days/>
+      </perf-log-table>
+      <channel-log-table>
+        <connection/><schema/><table/><timeout_days/>
+      </channel-log-table>
+      <step-log-table>
+        <connection/><schema/><table/><timeout_days/>
+      </step-log-table>
+      <metrics-log-table>
+        <connection/><schema/><table/><timeout_days/>
+      </metrics-log-table>
+    </log>
+    <maxdate>
+      <connection/><table/><field/><offset>0.0</offset><maxdiff>0.0</maxdiff>
+    </maxdate>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <dependencies>
+    </dependencies>
+    <partitionschemas>
+    </partitionschemas>
+    <slaveservers>
+    </slaveservers>
+    <clusterschemas>
+    </clusterschemas>
+    <created_user>-</created_user>
+    <created_date>2026/07/31 00:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/07/31 00:00:00.000</modified_date>
+  </info>
+  <notepads>
+  </notepads>
+  <order>
+    <hop><from>TI Certificaciones Vigentes</from><to>TO Stg PF Certificaciones</to><enabled>Y</enabled></hop>
+    <hop><from>TI Certificaciones Vencidas</from><to>AC Motivo Incidencia</to><enabled>Y</enabled></hop>
+    <hop><from>AC Motivo Incidencia</from><to>TO PF Auditoria Incidencias</to><enabled>Y</enabled></hop>
+  </order>
+  <step>
+    <name>TI Certificaciones Vigentes</name>
+    <type>TableInput</type>
+    <description>VALIDACION: solo certificaciones cuya fecha_vencimiento no ha pasado todavia (vigentes) entran al flujo normal hacia staging.</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>conn_gestion_pg</connection>
+    <sql>SELECT id_certificacion, id_mecanico, nombre_equipo_certificado, entidad_certificadora, fecha_obtencion, fecha_vencimiento
+FROM certificaciones_mecanicos
+WHERE fecha_vencimiento >= CURRENT_DATE;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>64</xloc><yloc>96</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>TI Certificaciones Vencidas</name>
+    <type>TableInput</type>
+    <description>VALIDACION: certificaciones cuya fecha_vencimiento ya paso son una INCIDENCIA (mecanico operando sin certificacion vigente) -> se separan para auditoria, no entran al cubo.</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>conn_gestion_pg</connection>
+    <sql>SELECT id_certificacion, id_mecanico, nombre_equipo_certificado, entidad_certificadora, fecha_obtencion, fecha_vencimiento
+FROM certificaciones_mecanicos
+WHERE fecha_vencimiento &lt; CURRENT_DATE;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>64</xloc><yloc>272</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>TO Stg PF Certificaciones</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>conn_staging_pg</connection>
+    <schema/>
+    <table>stg_pf_certificaciones</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field><column_name>id_certificacion</column_name><stream_name>id_certificacion</stream_name></field>
+      <field><column_name>id_mecanico</column_name><stream_name>id_mecanico</stream_name></field>
+      <field><column_name>nombre_equipo_certificado</column_name><stream_name>nombre_equipo_certificado</stream_name></field>
+      <field><column_name>entidad_certificadora</column_name><stream_name>entidad_certificadora</stream_name></field>
+      <field><column_name>fecha_obtencion</column_name><stream_name>fecha_obtencion</stream_name></field>
+      <field><column_name>fecha_vencimiento</column_name><stream_name>fecha_vencimiento</stream_name></field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>320</xloc><yloc>96</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>AC Motivo Incidencia</name>
+    <type>Constant</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <fields>
+      <field><name>motivo_incidencia</name><type>String</type><format/><currency/><decimal/><group/><nullif>Certificacion vencida: fecha_vencimiento anterior a la fecha de carga (mecanico operando sin certificacion vigente)</nullif><length>-1</length><precision>-1</precision><set_empty_string>N</set_empty_string></field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>320</xloc><yloc>272</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>TO PF Auditoria Incidencias</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>conn_staging_pg</connection>
+    <schema/>
+    <table>pf_auditoria_incidencias</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field><column_name>id_certificacion</column_name><stream_name>id_certificacion</stream_name></field>
+      <field><column_name>id_mecanico</column_name><stream_name>id_mecanico</stream_name></field>
+      <field><column_name>nombre_equipo_certificado</column_name><stream_name>nombre_equipo_certificado</stream_name></field>
+      <field><column_name>entidad_certificadora</column_name><stream_name>entidad_certificadora</stream_name></field>
+      <field><column_name>fecha_obtencion</column_name><stream_name>fecha_obtencion</stream_name></field>
+      <field><column_name>fecha_vencimiento</column_name><stream_name>fecha_vencimiento</stream_name></field>
+      <field><column_name>motivo_incidencia</column_name><stream_name>motivo_incidencia</stream_name></field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>560</xloc><yloc>272</yloc><draw>Y</draw></GUI>
+  </step>
+  <step_error_handling>
+  </step_error_handling>
+  <slave-step-copy-partition-distribution>
+  </slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>
